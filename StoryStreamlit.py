@@ -231,7 +231,7 @@ else:
                     set_result("story", "You decide to leave the cabinet alone")
         else:
             show_result()
-            show_continue_button()
+            show_continue_button("Leave the corridor")
 
 
 
@@ -257,7 +257,9 @@ else:
                     set_result("story", "You back away from the coffin carefully.")
         else:
             show_result()
-
+            show_continue_button("Leave the crypt")
+   
+        
 
 
 
@@ -276,7 +278,7 @@ else:
                 st.rerun()
         else:
             show_result()
-            show_continue_button()
+            show_continue_button("Leave the library")
 
 
 
@@ -308,5 +310,66 @@ else:
     
         else:
             show_result()
-            show_continue_button()    
-  
+            show_continue_button("leave the guard room")   
+
+
+
+#================================================================
+# 6. DUNGEON ROOM - GENERATE ENCOUNTER TEXT WITH AI
+# ================================================================
+    elif room == "dungeon":
+        show_room(
+            "🕸️ The Dungeon",
+            'You arrive in the wet and cold dungeon. You see cobwebs and skulls.',
+        )
+
+        if not st.session_state.action_complete:
+            left, right = st.columns(2)
+            with left:
+                if st.button("🕸️ Investigate the dungeon"):
+                    st.session_state.health = max(0, st.session_state.health - 1)
+                    outcome = "The player investigates the dungeon, fights a goblin, and loses 10 health"
+                    story = generate_story(
+                        "The Dungeon",
+                        "investigate the dungeon and fight the goblin",
+                        outcome,
+                        "You fight a goblin in the dark and lose 10 health.",
+                    )
+                    set_result("success", story)
+                    st.rerun()
+            with right:
+                if st.button("❌ Don't investigate"):
+                    outcome = "The player decides not to investigate the dungeon"
+                    story = generate_story("The Dungeon","do not investigate the dungeon",outcome, "You stay clear of the shadows and keep moving.")
+                    set_result("success", story)
+                    st.rerun()
+        else:
+            show_result()
+            show_continue_button("leave the dungeon")
+
+
+
+
+#================================================================
+# 6. CASTLE GATES - GENERATE ENCOUNTER TEXT WITH AI
+# ================================================================
+    elif room == "castle_gate":
+        show_room(
+            "🌙 The Castle Gate",
+            "You reach the iron gate. Freedom is beyond it.",
+        )
+
+        if not st.session_state.action_complete:
+            if st.button("🗝️ Open the Gates"):
+                outcome = "You successfully escape the mysterious castle only taking little damage"
+                story = generate_story("The Castle Gate", "open the giant iron doors to escape",outcome,"You push open the heavy iron doors and finally step out into freedom.",)
+                set_result("success", story)
+                st.rerun()
+        else:
+            show_result()
+            st.header("🏆 YOU ESCAPED THE CASTLE!")
+            st.balloons()
+
+            st.divider()
+            if st.button("🔄 Play Again"):
+                restart_game()
