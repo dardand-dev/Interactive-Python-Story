@@ -313,3 +313,34 @@ dice_battle(player)
  
  
  
+import streamlit as st
+ 
+ 
+st.title("Museum Exhibit")
+st.header("🦖 Dinosaur Exhibit")
+st.write("Explore fossils from millions of years ago.")
+st.header("Art Gallery")
+st.write("paintings in here")
+st.divider()
+ 
+st.sidebar.title("Museum Exhibit")
+st.sidebar.header("🦖 Dinosaur Exhibit")
+st.sidebar.write("Explore fossils from millions of years ago.")
+ 
+art_tab, dinosaur_tab = st.tabs(["Art Gallery", "Dinosaur Exhibit"])
+ 
+with art_tab:
+    with st.expander("Paintings and sculptures", expanded=True):
+        st.write("Welcome to the Art Gallery! Explore our collection of paintings and sculptures.")
+ 
+ 
+art_column, dinosaur_column = st.columns(2)
+ 
+with art_column:
+    if st.button("Enter Art Gallery"):
+        st.write("Welcome to the Art Gallery")
+ 
+with dinosaur_column:
+    if st.button("Enter Dinosaur Exhibit"):
+        st.write("Welcome to the Dinosaur Exhibit")
+ 
