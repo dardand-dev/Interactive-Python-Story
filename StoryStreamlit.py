@@ -164,7 +164,13 @@ def add_item(item):
     if item not in st.session_state.inventory:
         st.session_state.inventory.append(item)
  
- 
+def has_item(item):
+    return item in st.session_state.inventory
+
+def remove_item(item):
+    if has_item(item):
+        st.session_state.inventory.remove(item)
+
  
 # Initialise game values once per browser session.
 # if "name" not in st.session_state:
